@@ -46,8 +46,7 @@ copyrighted). Then:
 
 ## Backups
 
-Backups capture the full database and downloaded client data on the package
-volume. Restore re-creates the realm exactly as it was.
+Backups capture the full database on the package volume. The game client data is left out because it can be downloaded again: after a restore, the service downloads it on its first start before the world server comes up. Restore re-creates the realm exactly as it was.
 
 ## Troubleshooting
 
