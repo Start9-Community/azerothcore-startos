@@ -202,11 +202,11 @@ None of the checks say anything about the bots. A green world server with an emp
 
 ## Backups and Restore
 
-The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. Nothing is dumped and nothing is excluded.
+The `main` volume is copied except for the client data: `sdk.Backups.ofVolumes('main').setOptions({ exclude: ['/data/'] })`. Nothing is dumped. The exclude also drops `data/data-version`, so after a restore the `client-data` oneshot finds it missing and downloads the client data again before the world server starts.
 
 A plain file copy is safe for MySQL here because StartOS stops the service before taking a backup, and MySQL flushes to disk on graceful shutdown. That guarantee is what makes it acceptable to skip a logical dump for a single-instance database.
 
-Consequences worth knowing: the backup includes the downloaded client data and every bot character, so it is large — over a gigabyte before a real player exists. A restored instance needs nothing done to it, but the realm address travels with the backup, so restoring onto a box with a different LAN address needs [Set Realm Address](#actions) re-run.
+Consequences worth knowing: the backup includes every bot character, and the first start after a restore downloads the client data again, over a gigabyte, so it takes longer. A restored instance needs nothing else done to it, but the realm address travels with the backup, so restoring onto a box with a different LAN address needs [Set Realm Address](#actions) re-run.
 
 ## Limitations and Differences
 
