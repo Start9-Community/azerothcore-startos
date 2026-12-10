@@ -46,16 +46,17 @@ copyrighted). Then:
 
 ## Backups
 
-Backups capture the full database on the package volume. The game client data is left out because it can be downloaded again: after a restore, the service downloads it on its first start before the world server comes up. Restore re-creates the realm exactly as it was.
+Backups save your realm database and settings, but skip the game client data.
+On first start after restoring one of these backups, the world server needs
+internet access to download that data again.
 
 ## Troubleshooting
 
 - **Can't connect after editing realmlist**: confirm the address matches the
   Connection Info action exactly, and that your client is version 3.3.5a.
-- **World Server stuck "loading"**: the client-data download is in progress (first
-  boot, or the first start after switching flavor); give it a few minutes. If the
-  logs show `data.zip: FAILED`, the download did not match its expected checksum
-  and was refused; it is retried automatically.
+- **World Server stuck "loading"**: the service may still be downloading the
+  client data. If the logs show `data.zip: FAILED`, the download did not match
+  its expected checksum and was refused; it is retried automatically.
 - **Account creation fails**: the **Create Account** action only works while the
   server is running — wait for the World Server health check to go green, then
   try again.

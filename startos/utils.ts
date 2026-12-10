@@ -3,6 +3,9 @@ import { createConnection, Connection } from 'mysql2/promise'
 import { storeJson } from './fileModels/store.json'
 import { sdk } from './sdk'
 
+// Contains only regenerable client data and its download marker.
+export const clientDataSubpath = 'data'
+
 // Auth server, WoW client connects here first for login + realm list.
 export const authPort = 3724
 

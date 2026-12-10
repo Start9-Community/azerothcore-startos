@@ -3,6 +3,7 @@ import { i18n } from './i18n'
 import { sdk } from './sdk'
 import {
   authPort,
+  clientDataSubpath,
   dbName,
   dbPort,
   resolveRealmHost,
@@ -13,6 +14,7 @@ import {
 
 const dbGracePeriod = 30_000
 const worldGracePeriod = 120_000 // first boot loads maps + DB, can be slow
+const clientDataMountpoint = '/azerothcore/env/dist/data'
 
 // The wowgaming/client-data release the pinned client-data image's own
 // downloader names (see UPDATING.md), and its Data.zip digest.
@@ -23,7 +25,7 @@ const CLIENT_DATA_CMD: [string, ...string[]] = [
   'bash',
   '-c',
   `set -euo pipefail
-d=/azerothcore/env/dist/data
+d='${clientDataMountpoint}'
 if grep -qsx 'INSTALLED_VERSION=${CLIENT_DATA_VERSION}' "$d/data-version"; then
   echo "client data ${CLIENT_DATA_VERSION} present, skipping"; exit 0
 fi
@@ -152,7 +154,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   const mysqlCnfFile = `[client]\npassword=${store.dbPassword}\n`
 
   const serverEnv: Record<string, string> = {
-    AC_DATA_DIR: '/azerothcore/env/dist/data',
+    AC_DATA_DIR: clientDataMountpoint,
     AC_CONSOLE_ENABLE: '0',
     // Warden is an anti-cheat that streams a compiled Windows module to every
     // client and has it execute there. That is pointless on a private realm,
@@ -204,7 +206,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'database' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'mysql',
       mountpoint: '/var/lib/mysql',
       readonly: false,
@@ -250,9 +252,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'worldserver' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
-      subpath: 'data',
-      mountpoint: '/azerothcore/env/dist/data',
+      volume: sdk.volumes.main,
+      subpath: clientDataSubpath,
+      mountpoint: clientDataMountpoint,
       readonly: true,
     }),
     'worldserver-sub',
@@ -271,9 +273,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
         effects,
         { imageId: 'client-data' },
         sdk.Mounts.of().mountVolume({
-          volumeId: 'main',
-          subpath: 'data',
-          mountpoint: '/azerothcore/env/dist/data',
+          volume: sdk.volumes.main,
+          subpath: clientDataSubpath,
+          mountpoint: clientDataMountpoint,
           readonly: false,
         }),
         'client-data-sub',

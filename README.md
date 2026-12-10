@@ -113,12 +113,12 @@ MySQL listens on 3306 inside the service and is never exported.
 
 Install generates the database password and seeds the store; everything else happens on the first start, in a fixed order.
 
-The boot chain is `database` → `client-data` → `db-import` → `realm-config` and `db-user` → `authserver` and `worldserver`, wired with `requires` rather than with sleeps. Two of those steps are slow exactly once:
+The world server waits for `db-import`, `client-data`, and `db-user`. Two steps can take several minutes on a fresh volume:
 
-1. **`client-data`** downloads the map data release the pinned client-data image names (`wowgaming/client-data` `v19`), refuses it unless its SHA-256 matches the one pinned in `startos/main.ts`, and extracts it. It skips the download once `data/data-version` records that release, so the cost is paid on first boot and again only after switching from the other flavor, whose data release differs. A refused download is deleted and retried, and the world server never starts on it.
+1. **`client-data`** downloads the map data release the pinned client-data image names (`wowgaming/client-data` `v19`), refuses it unless its SHA-256 matches the one pinned in `startos/main.ts`, and extracts it. It skips the download if `data/data-version` records that release. A refused download is deleted and retried, and the world server never starts on it.
 2. **`db-import`** creates the three databases and applies upstream's schema and world data.
 
-Then `realm-config` resolves the realm address and writes it into `acore_auth.realmlist`, and the two game daemons come up. First boot therefore takes minutes with the World Server check reporting "loading" throughout; subsequent starts take seconds.
+Before the auth server starts, `realm-config` resolves the realm address and writes it into `acore_auth.realmlist`.
 
 Address resolution prefers a `192.168.x.x` address over any other non-local IPv4, because a box with both a home LAN and a tunnel or VPN interface will otherwise advertise an address the game client cannot route to. It falls back to the first non-local address, then to `127.0.0.1`.
 
@@ -175,11 +175,9 @@ The auth server has no extra grace because it comes up last in the chain and has
 
 ## Backups and Restore
 
-The `main` volume is copied except for the client data: `sdk.Backups.ofVolumes('main').setOptions({ exclude: ['/data/'] })`. Nothing is dumped. The exclude also drops `data/data-version`, so after a restore the `client-data` oneshot finds it missing and downloads the client data again before the world server starts.
+StartOS stops the service before copying the `main` volume, including the MySQL data directory and `start9/store.json`. Backup and restore skip the root `data/` directory, including `data/data-version`.
 
-A plain file copy is safe for MySQL here because StartOS stops the service before taking a backup, and MySQL flushes to disk on graceful shutdown. That guarantee is what makes it acceptable to skip a logical dump for a single-instance database.
-
-Consequences worth knowing: the first start after a restore downloads the client data again, over a gigabyte, so it takes longer. Otherwise a restored instance needs nothing done to it. The realm, its accounts and its characters all come back together, and the realm address travels with them, so a restore onto a box with a different LAN address needs [Set Realm Address](#actions) re-run.
+After restoring a backup made without client data, the `client-data` oneshot needs internet access to download over a gigabyte before the world server can start. If the saved realm address no longer works on the restore host, re-run [Set Realm Address](#actions).
 
 ## Limitations and Differences
 
