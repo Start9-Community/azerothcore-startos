@@ -120,7 +120,7 @@ The boot chain is `database` → `client-data` → `db-import` → `realm-config
 
 Then `realm-config` resolves the realm address and writes it into `acore_auth.realmlist`, and the two game daemons come up. First boot therefore takes minutes with the World Server check reporting "loading" throughout; subsequent starts take seconds.
 
-Address resolution prefers a `192.168.x.x` address over any other non-local IPv4, because a box with both a home LAN and a tunnel or VPN interface will otherwise advertise an address the game client cannot route to. It falls back to the first non-local address, then to `127.0.0.1`.
+Address resolution prefers a `192.168.x.x` address over other non-local IPv4 addresses. It falls back to a non-local hostname on the Auth Server interface, excluding the bridge and IPv6 literals, then to `127.0.0.1`. A hostname must resolve to IPv4 for the realm to appear in the game client, and this selection does not check whether clients can reach the address.
 
 ## Actions
 

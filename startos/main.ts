@@ -204,7 +204,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'database' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'mysql',
       mountpoint: '/var/lib/mysql',
       readonly: false,
@@ -250,7 +250,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'worldserver' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'data',
       mountpoint: '/azerothcore/env/dist/data',
       readonly: true,
@@ -271,7 +271,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         effects,
         { imageId: 'client-data' },
         sdk.Mounts.of().mountVolume({
-          volumeId: 'main',
+          volume: sdk.volumes.main,
           subpath: 'data',
           mountpoint: '/azerothcore/env/dist/data',
           readonly: false,
