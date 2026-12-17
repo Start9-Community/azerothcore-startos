@@ -26,16 +26,19 @@ out across the world automatically. Subsequent starts are fast.
 You need a clean **WoW 3.3.5a (build 12340)** client (not included — it is
 copyrighted). Then:
 
-1. Run the **Connection Info** action to see your realm address.
-2. Edit `Data/enUS/realmlist.wtf` in your client folder:
+1. Run **Connection Info** and copy the realm address.
+2. Set that address in `Data/enUS/realmlist.wtf` in your client folder:
    ```
    set realmlist YOUR-SERVER-ADDRESS
    ```
-   (use the address from the Connection Info action — your StartOS server's LAN
-   address)
 3. Run the **Create Account** action to make a login (username + password, and
    optionally a GM level).
 4. Launch the client and log in.
+
+Entering the world requires IPv4, even if you can log in over IPv6. If the
+address shown in **Connection Info** does not work, use **Set Realm Address**
+with a reachable IPv4 address or a hostname that resolves to one, then update
+`realmlist.wtf` to match.
 
 ## Playerbots
 
