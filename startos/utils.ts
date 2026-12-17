@@ -85,7 +85,9 @@ export async function resolveRealmHost(
       const addr =
         host?.bindings[authPort]?.interfaces[authInterfaceId]?.addressInfo
       if (!addr) return null
-      const ipv4s = addr.nonLocal
+      // AzerothCore resolves realm addresses as IPv4 only.
+      const candidates = addr.nonLocal.filter({ exclude: { kind: 'ipv6' } })
+      const ipv4s = candidates
         .filter({ kind: 'ipv4' })
         .hostnames.map((h) => h.hostname)
       // Prefer a typical home-LAN address (192.168.x) over VPN/tunnel ranges
@@ -93,7 +95,7 @@ export async function resolveRealmHost(
       const homeLan = ipv4s.find((h) => h.startsWith('192.168.'))
       if (homeLan) return homeLan
       if (ipv4s[0]) return ipv4s[0]
-      return addr.nonLocal.hostnames[0]?.hostname ?? null
+      return candidates.hostnames[0]?.hostname ?? null
     })
     .once()
   return resolved ?? '127.0.0.1'

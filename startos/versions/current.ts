@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '#playerbots:16.0.0:10',
+  version: '#playerbots:16.0.0:11',
   releaseNotes: {
-    en_US: `- The game client data download is checked against a pinned checksum, and a download that doesn't match is refused.
-- The auth and world servers connect to the database with their own account, limited to the AzerothCore databases.`,
-    es_ES: `- La descarga de los datos del cliente del juego se comprueba con una suma de verificación fijada, y se rechaza una descarga que no coincida.
-- Los servidores de autenticación y de mundo se conectan a la base de datos con su propia cuenta, limitada a las bases de datos de AzerothCore.`,
-    de_DE: `- Der Download der Spiel-Client-Daten wird gegen eine festgelegte Prüfsumme geprüft, und ein abweichender Download wird abgelehnt.
-- Auth- und Weltserver verbinden sich mit einem eigenen, auf die AzerothCore-Datenbanken beschränkten Konto mit der Datenbank.`,
-    pl_PL: `- Pobierane dane klienta gry są sprawdzane względem przypiętej sumy kontrolnej, a niezgodne pobranie jest odrzucane.
-- Serwery logowania i świata łączą się z bazą danych własnym kontem, ograniczonym do baz danych AzerothCore.`,
-    fr_FR: `- Le téléchargement des données du client de jeu est vérifié par rapport à une somme de contrôle épinglée, et un téléchargement qui ne correspond pas est refusé.
-- Les serveurs d'authentification et de monde se connectent à la base de données avec leur propre compte, limité aux bases de données AzerothCore.`,
+    en_US:
+      'Automatic realm address selection skips `startos.internal` and IPv6 literals. Entering the world requires IPv4.',
+    es_ES:
+      'La selección automática de la dirección del reino omite `startos.internal` y las direcciones IPv6 literales. Para entrar en el mundo se requiere IPv4.',
+    de_DE:
+      'Die automatische Auswahl der Realm-Adresse überspringt `startos.internal` und IPv6-Literale. Für den Zugang zur Spielwelt ist IPv4 erforderlich.',
+    pl_PL:
+      'Automatyczny wybór adresu realmu pomija `startos.internal` i adresy IPv6 w postaci liczbowej. Wejście do świata gry wymaga IPv4.',
+    fr_FR:
+      'La sélection automatique de l’adresse du royaume ignore `startos.internal` et les adresses IPv6 littérales. L’accès au monde nécessite IPv4.',
   },
   migrations: {
     up: async ({ effects }) => {},
@@ -33,4 +33,4 @@ export const current = VersionInfo.of({
       },
     },
   },
-}).satisfies('16.0.0:8')
+}).satisfies('16.0.0:9')
