@@ -1,18 +1,13 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '16.0.0:9',
+  version: '16.0.0:10',
   releaseNotes: {
-    en_US:
-      'When Realm Address is unset, automatic selection skips the internal `startos.internal` entry and IPv6 addresses listed on the interface.',
-    es_ES:
-      'Si no se configura la dirección del reino, la selección automática omite la entrada interna `startos.internal` y las direcciones IPv6 de la interfaz.',
-    de_DE:
-      'Wenn keine Realm-Adresse festgelegt ist, überspringt die automatische Auswahl den internen Eintrag `startos.internal` und die IPv6-Adressen der Schnittstelle.',
-    pl_PL:
-      'Jeśli adres realmu nie jest ustawiony, automatyczny wybór pomija wewnętrzny wpis `startos.internal` oraz adresy IPv6 interfejsu.',
-    fr_FR:
-      "Si aucune adresse de royaume n'est définie, la sélection automatique ignore l'entrée interne `startos.internal` et les adresses IPv6 de l'interface.",
+    en_US: `Backups skip the game client data. The first start after restoring a backup made with this release needs internet access to download the data again.`,
+    es_ES: `Las copias de seguridad omiten los datos del cliente del juego. El primer inicio tras restaurar una copia hecha con esta versión requiere acceso a Internet para volver a descargar esos datos.`,
+    de_DE: `Sicherungen lassen die Spiel-Client-Daten aus. Der erste Start nach der Wiederherstellung einer mit dieser Version erstellten Sicherung benötigt Internetzugang, um die Daten erneut herunterzuladen.`,
+    pl_PL: `Kopie zapasowe pomijają dane klienta gry. Pierwsze uruchomienie po przywróceniu kopii utworzonej w tej wersji wymaga dostępu do internetu, aby ponownie pobrać te dane.`,
+    fr_FR: `Les sauvegardes omettent les données du client de jeu. Le premier démarrage après la restauration d'une sauvegarde créée avec cette version nécessite un accès à Internet pour télécharger à nouveau ces données.`,
   },
   migrations: {
     up: async ({ effects }) => {},

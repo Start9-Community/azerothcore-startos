@@ -46,8 +46,7 @@ copyrighted). Then:
 
 ## Backups
 
-Backups capture the full database and downloaded client data on the package
-volume. Restore re-creates the realm exactly as it was.
+Backups keep the full database but skip the game client data. After restoring a backup that skipped client data, the first start needs internet access to download over a gigabyte of client data before the world server can start.
 
 ## Troubleshooting
 

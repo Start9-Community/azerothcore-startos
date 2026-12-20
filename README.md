@@ -175,11 +175,11 @@ The auth server has no extra grace because it comes up last in the chain and has
 
 ## Backups and Restore
 
-The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. Nothing is dumped and nothing is excluded.
+Backups copy the `main` volume with `/data/` excluded from backup and restore. The exclusion covers `data/data-version`, the marker the `client-data` oneshot checks before downloading the archive.
 
 A plain file copy is safe for MySQL here because StartOS stops the service before taking a backup, and MySQL flushes to disk on graceful shutdown. That guarantee is what makes it acceptable to skip a logical dump for a single-instance database.
 
-Consequences worth knowing: the backup includes the downloaded client data, so it is large — over a gigabyte before a single character exists. A restored instance needs nothing done to it; the realm, its accounts, its characters and its map data all come back together, and the realm address travels with them, so a restore onto a box with a different LAN address needs [Set Realm Address](#actions) re-run.
+The realm address travels with the backup. After restoring onto a server with a different LAN address, rerun [Set Realm Address](#actions).
 
 ## Limitations and Differences
 
