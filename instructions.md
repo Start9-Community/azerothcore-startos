@@ -54,10 +54,10 @@ Backups keep the full database but skip the game client data. After restoring a 
   version 3.3.5a. This flavor accepts only IPv4 connections. If the address in
   **Connection Info** isn't reachable from the client, use **Set Realm Address**
   to enter a reachable IPv4 address, then update `realmlist.wtf`.
-- **World Server stuck "loading"**: the client-data download is in progress (first
-  boot, or the first start after switching flavor); give it a few minutes. If the
-  logs show `data.zip: FAILED`, the download did not match its expected checksum
-  and was refused; it is retried automatically.
+- **World Server stuck "loading"**: check the logs for a client-data download.
+  If it’s in progress, give it time to finish. If the logs show
+  `data.zip: FAILED`, the download did not match its expected checksum and was
+  refused; it is retried automatically.
 - **Account creation fails**: the **Create Account** action only works while the
   server is running — wait for the World Server health check to go green, then
   try again.
