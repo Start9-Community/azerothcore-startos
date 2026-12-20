@@ -17,9 +17,8 @@ your own clean 3.3.5a game client.
 ## First start
 
 The **first boot downloads ~1.1GB** of client map data and initializes the
-databases. This can take several minutes — the World Server health check shows
-"loading" until it finishes. Once the world server is up, bots log in and spread
-out across the world automatically. Subsequent starts are fast.
+databases. This can take several minutes. Once the world server is ready, bots
+log in and spread out across the world automatically.
 
 ## Connecting your client
 
@@ -84,10 +83,10 @@ Backups keep the full database, including bot characters, but skip the game clie
 
 - **Can't connect after editing realmlist**: confirm the address matches the
   Connection Info action exactly, and that your client is version 3.3.5a.
-- **World Server stuck "loading"**: check the logs for a client-data download.
-  If it’s in progress, give it time to finish. If the logs show
-  `data.zip: FAILED`, the download did not match its expected checksum and was
-  refused; it is retried automatically.
+- **World Server not ready**: check the service logs for `downloading client data`.
+  If the download is in progress, give it time to finish. If the logs show
+  `data.zip: FAILED`, the package rejected the download because the checksum did
+  not match. It retries automatically.
 - **No bots in the world**: open **Playerbots Settings** and confirm bots are
   enabled and the maximum count is above zero, then save to restart.
 - **"Filler text" on NPCs**: a client addon is breaking the gossip UI — disable
