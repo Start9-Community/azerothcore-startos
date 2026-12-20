@@ -1,18 +1,13 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '#playerbots:16.0.0:11',
+  version: '#playerbots:16.0.0:12',
   releaseNotes: {
-    en_US:
-      'Automatic realm address selection skips `startos.internal` and IPv6 literals. Entering the world requires IPv4.',
-    es_ES:
-      'La selección automática de la dirección del reino omite `startos.internal` y las direcciones IPv6 literales. Para entrar en el mundo se requiere IPv4.',
-    de_DE:
-      'Die automatische Auswahl der Realm-Adresse überspringt `startos.internal` und IPv6-Literale. Für den Zugang zur Spielwelt ist IPv4 erforderlich.',
-    pl_PL:
-      'Automatyczny wybór adresu realmu pomija `startos.internal` i adresy IPv6 w postaci liczbowej. Wejście do świata gry wymaga IPv4.',
-    fr_FR:
-      'La sélection automatique de l’adresse du royaume ignore `startos.internal` et les adresses IPv6 littérales. L’accès au monde nécessite IPv4.',
+    en_US: `Backups skip the game client data. The first start after restoring a backup made with this release needs internet access to download the data again.`,
+    es_ES: `Las copias de seguridad omiten los datos del cliente del juego. El primer inicio tras restaurar una copia hecha con esta versión requiere acceso a Internet para volver a descargar esos datos.`,
+    de_DE: `Sicherungen lassen die Spiel-Client-Daten aus. Der erste Start nach der Wiederherstellung einer mit dieser Version erstellten Sicherung benötigt Internetzugang, um die Daten erneut herunterzuladen.`,
+    pl_PL: `Kopie zapasowe pomijają dane klienta gry. Pierwsze uruchomienie po przywróceniu kopii utworzonej w tej wersji wymaga dostępu do internetu, aby ponownie pobrać te dane.`,
+    fr_FR: `Les sauvegardes omettent les données du client de jeu. Le premier démarrage après la restauration d'une sauvegarde créée avec cette version nécessite un accès à Internet pour télécharger à nouveau ces données.`,
   },
   migrations: {
     up: async ({ effects }) => {},
@@ -33,4 +28,4 @@ export const current = VersionInfo.of({
       },
     },
   },
-}).satisfies('16.0.0:9')
+}).satisfies('16.0.0:10')
