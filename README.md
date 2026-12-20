@@ -118,13 +118,13 @@ Install generates the database password and seeds the store; everything else hap
 
 The boot chain is `database` → `client-data` → `create-dbs` → `db-import` → `realm-config` and `db-user` → `authserver` and `worldserver`, wired with `requires` rather than with sleeps. Three of those steps matter to a first boot:
 
-1. **`client-data`** downloads the map data release the pinned client-data image names (`wowgaming/client-data` `v20.0`), refuses it unless its SHA-256 matches the one pinned in `startos/main.ts`, and extracts it. It skips the download once `data/data-version` records that release, so the cost is paid on first boot, and again only when the pinned release changes with the map format or after switching from the other flavor. A refused download is deleted and retried, and the world server never starts on it.
+1. **`client-data`** downloads the map data release the pinned client-data image names (`wowgaming/client-data` `v20.0`), refuses it unless its SHA-256 matches the one pinned in `startos/main.ts`, and extracts it. It skips the download if `data/data-version` records that release. A refused download is deleted and retried, and the world server never starts on it.
 2. **`create-dbs`** creates all four databases explicitly. The fork's own auto-create only makes the first one, so without this step `db-import` finds nothing to populate.
 3. **`db-import`** applies upstream's schema and world data, plus the fork's bot schema. It runs with database migrations enabled across all four; the long-running daemons run with them **disabled**, so only this one step can ever alter the schema.
 
 Then `realm-config` resolves the realm address and writes it into `acore_auth.realmlist`, and the two game daemons come up. Once the world server is ready, bots log in on their own.
 
-First boot therefore takes minutes with the World Server check reporting "loading" throughout; subsequent starts take seconds.
+The world server waits for the client-data download and database setup, so any start that repeats the download takes minutes with the World Server check reporting "loading".
 
 Address resolution prefers a `192.168.x.x` address over other non-local IPv4 addresses. It falls back to a non-local hostname, excluding the bridge and IPv6 literals, then to `127.0.0.1`. A hostname must resolve to IPv4 for the realm to appear in the game client. Loopback is not reachable from another machine.
 
@@ -196,7 +196,7 @@ Three checks, one per daemon, and their grace periods encode how long each is al
 | `authserver`  | "Auth Server"  | Port 3724 is listening | default      |
 | `worldserver` | "World Server" | Port 8085 is listening | 120s         |
 
-The world server's 120 seconds covers loading the map data into memory at start-up, which is why it reports "loading" rather than failing during a normal boot. On a **first** boot it will exceed even that, because the client-data download runs ahead of it — a "loading" world server on a brand-new install is the download, not a fault.
+The world server waits for the client-data download before it starts. Its 120-second grace period covers loading the map data into memory after startup begins.
 
 None of the checks say anything about the bots. A green world server with an empty world means the bots are disabled or their maximum is zero — a configuration question, not a health one, answered by [Playerbots Settings](#actions).
 
@@ -206,7 +206,7 @@ Backups copy the `main` volume with `/data/` excluded from backup and restore. T
 
 A plain file copy is safe for MySQL here because StartOS stops the service before taking a backup, and MySQL flushes to disk on graceful shutdown. That guarantee is what makes it acceptable to skip a logical dump for a single-instance database.
 
-The realm address travels with the backup. After restoring onto a server with a different LAN address, rerun [Set Realm Address](#actions).
+After restoring a backup made without client data, the `client-data` oneshot needs internet access to download it again on first start. The world server waits for the download to finish. If a saved realm address is no longer reachable after restoring onto another server, rerun [Set Realm Address](#actions).
 
 ## Limitations and Differences
 
